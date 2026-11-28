@@ -194,10 +194,30 @@ export function DrishtiAISahayak({ gu, lang, onNavigate }: DrishtiAISahayakProps
       <style
         dangerouslySetInnerHTML={{
           __html: `
+            @media (min-width: 769px) {
+              button.gov-helpdesk-floating-trigger {
+                bottom: 20px !important;
+                right: 20px !important;
+                width: 44px !important;
+                height: 44px !important;
+                border-radius: 12px !important;
+                background: #16385c !important;
+                box-shadow: 0 4px 12px rgba(16, 38, 63, 0.18) !important;
+                z-index: 48 !important;
+              }
+              button.gov-helpdesk-floating-trigger:hover {
+                background: #0f2a47 !important;
+              }
+              .gov-helpdesk-floating-panel {
+                bottom: 74px !important;
+                right: 20px !important;
+              }
+            }
             @media (max-width: 768px) {
               button.gov-helpdesk-floating-trigger {
                 bottom: calc(var(--nav-h, 68px) + 32px + env(safe-area-inset-bottom)) !important;
                 right: 14px !important;
+                background: #16385c !important;
                 z-index: 48 !important;
               }
               .gov-helpdesk-floating-panel {

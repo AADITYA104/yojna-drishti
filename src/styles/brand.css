@@ -2710,4 +2710,56 @@ html.has-scroll-reveal .reveal-scale.in-view {
     gap: 8px !important;
     min-height: 0 !important;
   }
+  .spatial-header-subtitle {
+    display: none !important;
+  }
+  .spatial-demo-disclaimer {
+    padding: 8px 12px !important;
+    font-size: 0.78rem !important;
+  }
+  .spatial-dock-active-pill {
+    border-radius: 12px !important;
+    inset: 2px !important;
+    background: #eef4fa !important;
+    border: 1px solid #cbd8e6 !important;
+    box-shadow: none !important;
+  }
+  .spatial-dock-item.active .spatial-dock-icon-wrap {
+    background: transparent !important;
+    color: #16385c !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* 6. First-impression desktop polish: dock, disclaimer alignment, FAB clearance */
+@media (min-width: 1024px) {
+  .spatial-app-shell {
+    padding-right: 76px !important;
+  }
+}
+.spatial-main-container .spatial-demo-disclaimer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  text-align: left !important;
+}
+.spatial-main-container .spatial-demo-disclaimer > svg {
+  flex-shrink: 0 !important;
+}
+@media (min-width: 641px) {
+  .spatial-dock-active-pill {
+    inset: 2px !important;
+    border-radius: 10px !important;
+    background: #16385c !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .spatial-dock-item.active .spatial-dock-icon-wrap {
+    background: transparent !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
 }

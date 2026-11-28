@@ -268,7 +268,7 @@ export function SpatialBentoDashboard({ lang, talukaCount, onNavigate, onFocusMa
             <ol className="dx-ladder">
               {ladder.map((step, index) => (
                 <li className="dx-step" key={step.label}>
-                  <span className="dx-step__dot" aria-hidden="true">{index === 0 ? <MapIcon size={14} /> : null}</span>
+                  <span className="dx-step__dot" aria-hidden="true">{index + 1}</span>
                   <span>
                     <span className="dx-step__value"><AnimatedNumber value={step.value} locale={localeOf(lang)} duration={1000} /></span>
                     <span className="dx-step__label">{step.label}</span>
