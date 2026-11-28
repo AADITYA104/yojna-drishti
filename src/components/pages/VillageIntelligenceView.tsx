@@ -367,23 +367,23 @@ export function VillageIntelligenceView({
           </div>
 
           <div
+            className="village-hero-district-card"
             style={{
-              background: "rgba(255, 255, 255, 0.12)",
-              backdropFilter: "blur(12px)",
-              border: "1px solid rgba(255, 255, 255, 0.22)",
+              background: "#f8fafc",
+              border: "1px solid #dbe3ee",
               borderRadius: "14px",
               padding: "12px 18px",
               textAlign: "right",
               minWidth: "160px",
             }}
           >
-            <small style={{ color: "rgba(243, 248, 253, 0.75)", fontSize: "0.74rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+            <small style={{ color: "#51667d", fontSize: "0.75rem", fontWeight: 600 }}>
               {t("પસંદ કરેલ જિલ્લો", "सक्रिय ज़िला", "Active District")}
             </small>
-            <div style={{ fontSize: "1.2rem", fontWeight: 700, color: "#FFFFFF", marginTop: 2 }}>
+            <div style={{ fontSize: "1.2rem", fontWeight: 700, color: "#16385c", marginTop: 2 }}>
               {currentLang === "gu" ? selectedDistrict.nameGu : currentLang === "hi" ? localizeText("hi", selectedDistrict.nameEn) : selectedDistrict.nameEn}
             </div>
-            <div style={{ fontSize: "0.78rem", color: "#D0E1F2", marginTop: 2 }}>
+            <div style={{ fontSize: "0.78rem", color: "#51667d", marginTop: 2 }}>
               {selectedDistrict.subDistrictCount} {t("તાલુકા", "तालुक़े", "Talukas")} · {selectedDistrict.villageCount} {t("ગામો", "गाँव", "Villages")}
             </div>
           </div>

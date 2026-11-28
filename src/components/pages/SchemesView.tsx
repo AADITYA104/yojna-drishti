@@ -154,27 +154,12 @@ export function SchemesView({ gu, lang, fy, initialSearchTerm = "", onOpenMap }:
             </div>
           </div>
 
-          <div>
-            <div className="schemes-hero-filter-label">{gu ? "શ્રેણી ફિલ્ટર" : lang === "hi" ? "श्रेणी फ़िल्टर" : "Category filter"}</div>
-            <div className="schemes-hero-chips">
-              <button
-                type="button"
-                onClick={() => setSelectedCategory("all")}
-                className={`schemes-hero-chip ${selectedCategory === "all" ? "active" : ""}`}
-              >
-                {gu ? "બધી યોજનાઓ" : lang === "hi" ? "सभी योजनाएँ" : "All schemes"}
-              </button>
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`schemes-hero-chip ${selectedCategory === cat ? "active" : ""}`}
-                >
-                  {gu ? (categoryLabels.get(cat) || cat) : lang === "hi" ? localizeText("hi", cat) : cat}
-                </button>
-              ))}
-            </div>
+          <div className="schemes-hero-note" style={{ fontSize: "0.8125rem", color: "#51667d", lineHeight: 1.55, paddingTop: 12, borderTop: "1px solid #dbe3ee" }}>
+            {gu
+              ? "નીચેની શોધ અને શ્રેણી પટ્ટી વડે યોજનાઓ ફિલ્ટર કરો."
+              : lang === "hi"
+                ? "नीचे दिए गए खोज और श्रेणी बार से योजनाएँ फ़िल्टर करें।"
+                : "Use the search and category bar below to filter sample scheme entries."}
           </div>
         </div>
       </section>
