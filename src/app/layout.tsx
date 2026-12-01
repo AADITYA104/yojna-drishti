@@ -9,6 +9,7 @@ import "@/styles/glass.css";
 import "@/styles/spatial.css";
 import "@/styles/brand.css";
 import "@/styles/dashboard.css";
+import "@/styles/redesign.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://yojna-drishtiii.vercel.app"),
