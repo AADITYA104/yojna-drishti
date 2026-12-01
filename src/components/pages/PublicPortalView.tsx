@@ -293,11 +293,11 @@ export function PublicPortalView({ gu, lang, initialState, onStateChange }: Publ
           </div>
 
           <div className="wizard-nav-actions">
-            <button className="btn-wizard-prev" onClick={() => setStep(1)}>
+            <button type="button" className="btn-wizard-prev" onClick={() => setStep(1)}>
               <ArrowLeft size={16} />
               <span>{gu ? "પાછા જાઓ" : lang === "hi" ? "पीछे जाएँ" : "Back"}</span>
             </button>
-            <button className="btn-wizard-next" onClick={() => setStep(3)}>
+            <button type="button" className="btn-wizard-next" onClick={() => setStep(3)}>
               <span>{gu ? "આગળનું પગલું (જિલ્લો)" : lang === "hi" ? "अगला चरण (जिला)" : "Next: District"}</span>
               <ArrowRight size={16} />
             </button>
@@ -332,11 +332,11 @@ export function PublicPortalView({ gu, lang, initialState, onStateChange }: Publ
           </div>
 
           <div className="wizard-nav-actions">
-            <button className="btn-wizard-prev" onClick={() => setStep(2)}>
+            <button type="button" className="btn-wizard-prev" onClick={() => setStep(2)}>
               <ArrowLeft size={16} />
               <span>{gu ? "પાછા જાઓ" : lang === "hi" ? "पीछे जाएँ" : "Back"}</span>
             </button>
-            <button className="btn-wizard-next btn-wizard-view-results" onClick={() => setStep(4)}>
+            <button type="button" className="btn-wizard-next btn-wizard-view-results" onClick={() => setStep(4)}>
               <Search size={16} />
               <span>{gu ? `નમૂનાની સૂચિ જુઓ (${matchedSchemes.length})` : lang === "hi" ? `नमूना सूची देखें (${matchedSchemes.length})` : `View sample entries (${matchedSchemes.length})`}</span>
               <ArrowRight size={16} />
@@ -366,8 +366,8 @@ export function PublicPortalView({ gu, lang, initialState, onStateChange }: Publ
               </small>
             </div>
 
-            <button className="btn-wizard-restart" onClick={() => setStep(1)}>
-              <RotateCcw size={14} className="inline mr-1" />
+            <button type="button" className="btn-wizard-restart" onClick={() => setStep(1)} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <RotateCcw size={14} aria-hidden="true" />
               <span>{gu ? "નવી શોધ શરૂ કરો" : lang === "hi" ? "नई खोज शुरू करें" : "Reset & Search Again"}</span>
             </button>
           </div>

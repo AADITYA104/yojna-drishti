@@ -194,7 +194,7 @@ export function MapExplorerView({
         <div className="geo-explorer-title">
           <span className="geo-explorer-eyebrow">
             <MapPinned size={15} aria-hidden="true" />
-            {lang === "gu" ? "ગુજરાત ભૌગોલિક એક્સપ્લોરર" : lang === "hi" ? "गुजरात भौगोलिक एक्सप्लोरर" : "GUJARAT GEOGRAPHIC EXPLORER"}
+            {lang === "gu" ? "ગુજરાત ભૌગોલિક એક્સપ્લોરર" : lang === "hi" ? "गुजरात भौगोलिक एक्सप्लोरर" : "Gujarat geographic explorer"}
           </span>
           <h1>
             {lang === "gu" ? "ગુજરાતનો વહીવટી નકશો" : lang === "hi" ? "गुजरात का प्रशासनिक नक्शा" : "Gujarat administrative map"}

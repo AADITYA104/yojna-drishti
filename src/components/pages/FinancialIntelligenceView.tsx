@@ -80,6 +80,7 @@ export function FinancialIntelligenceView({ gu, lang, fy }: FinancialIntelligenc
       series: [{
         name: t("DBT સીધી સહાય", "डीबीटी प्रत्यक्ष सहायता", "DBT Outflow"),
         type: "line", smooth: true,
+        animation: false,
         data: vals,
         itemStyle: { color: "#4D79A8" },
         lineStyle: { width: 3, color: "#4D79A8" },

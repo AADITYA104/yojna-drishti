@@ -3,9 +3,11 @@
 import React from "react";
 import { MapPinned, Search } from "lucide-react";
 import type { AppLanguage } from "@/lib/i18n";
+import type { SpatialNavKey } from "./SpatialDock";
 
 interface SpatialHeaderProps {
   lang: AppLanguage;
+  activeKey?: SpatialNavKey;
   onSelectLanguage: (language: AppLanguage) => void;
   onOpenSearch?: () => void;
 }
@@ -40,16 +42,29 @@ const languageNames: Record<AppLanguage, string> = {
   hi: "Hindi",
 };
 
-export function SpatialHeader({ lang, onSelectLanguage, onOpenSearch }: SpatialHeaderProps) {
+const workspaceTitles: Record<SpatialNavKey, Record<AppLanguage, string>> = {
+  dashboard: { gu: "મુખ્ય ડેશબોર્ડ", hi: "मुख्य डैशबोर्ड", en: "Main Dashboard" },
+  schemes: { gu: "બધી યોજનાઓ", hi: "सभी योजनाएँ", en: "All Schemes" },
+  map: { gu: "ગુજરાત નકશો", hi: "गुजरात नक्शा", en: "Gujarat Map" },
+  wizard: { gu: "પાત્રતા વિઝાર્ડ", hi: "पात्रता विज़ार्ड", en: "Eligibility Wizard" },
+  saved: { gu: "માહિતી વિશ્લેષણ", hi: "डेटासेट विश्लेषण", en: "Dataset Analytics" },
+  settings: { gu: "માહિતી શાસન", hi: "डेटा गवर्नेंस", en: "Data Governance" },
+  villages: { gu: "ગામવાર વિશ્લેષણ", hi: "ग्रामवार विश्लेषण", en: "Village Intelligence" },
+  financials: { gu: "DBT નાણાકીય પ્રવાહ", hi: "DBT वित्तीय प्रवाह", en: "DBT Financials" },
+};
+
+export function SpatialHeader({ lang, activeKey = "dashboard", onSelectLanguage, onOpenSearch }: SpatialHeaderProps) {
   const text = copy[lang];
   const title = lang === "gu" ? "યોજના દૃષ્ટિ" : lang === "hi" ? "योजना दृष्टि" : "Yojana Drishti";
+  const currentWorkspaceTitle = workspaceTitles[activeKey]?.[lang] ?? title;
 
   return (
     <header className="spatial-top-vision-bar spatial-header-bar" aria-label={title}>
       <div className="spatial-brand-group">
         <span className="spatial-brand-mark" aria-hidden="true"><MapPinned size={20} strokeWidth={1.8} /></span>
         <span className="spatial-brand-copy">
-          <strong className="spatial-brand-heading">{title}</strong>
+          <strong className="spatial-brand-heading spatial-brand-mobile">{title}</strong>
+          <strong className="spatial-brand-heading spatial-brand-desktop">{currentWorkspaceTitle}</strong>
           <span className="spatial-header-subtitle">{text.subtitle}</span>
         </span>
       </div>

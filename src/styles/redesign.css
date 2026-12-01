@@ -518,3 +518,102 @@ html, body.portal-theme {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── 7. PIXEL-LEVEL REFINEMENT (A11Y, CONTRAST, TARGETS, HEADER & TABLET RAIL) ── */
+@media (min-width: 1100px) {
+  .spatial-brand-mobile { display: none !important; }
+  .spatial-brand-desktop { display: inline !important; }
+}
+@media (max-width: 1099px) {
+  .spatial-brand-mobile { display: inline !important; }
+  .spatial-brand-desktop { display: none !important; }
+}
+
+@media (min-width: 641px) and (max-width: 1099px) {
+  .spatial-dock-item {
+    width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+  }
+  .spatial-dock-item.active {
+    background: var(--yd-primary) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+  }
+  .spatial-top-vision-bar.spatial-header-bar {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .spatial-main-container .spatial-demo-disclaimer {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    padding: 8px 12px !important;
+    gap: 8px !important;
+  }
+  .spatial-main-container .spatial-demo-disclaimer > svg {
+    margin: 2px 0 0 0 !important;
+    flex-shrink: 0 !important;
+  }
+  .spatial-lang-pill button {
+    min-width: 36px !important;
+    min-height: 36px !important;
+    padding: 0 8px !important;
+  }
+}
+
+/* Fix #map hero eyebrow & kicker contrast */
+.spatial-main-container .geo-explorer-header .hero-kicker-tag,
+.spatial-main-container .geo-explorer-header .geo-explorer-eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  background: #eef4fa !important;
+  color: var(--yd-primary) !important;
+  border: 1px solid var(--yd-border-strong) !important;
+  opacity: 1 !important;
+  margin-bottom: 10px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+}
+
+/* Minimum >= 11.25px (0.75rem) readable micro-typography across all views */
+.dx-meter-pct,
+.gujarat-hero-kicker,
+.smc-code,
+.smc-category-tag,
+.smc-year-tag,
+.geo-panel-kicker,
+.geo-entity-meta,
+.geo-entity-copy small,
+.geo-map-coverage-legend small,
+.financial-intel-page .badge-pill,
+.financial-intel-page .badge-pill-success,
+.stat-card-compact small,
+.village-intel-page .village-list-item small {
+  font-size: 0.75rem !important;
+  line-height: 1.4 !important;
+}
+
+/* Minimum >= 36px comfortable click targets */
+.dx-link,
+.sort-toggle-btn,
+.btn-wizard-restart {
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}

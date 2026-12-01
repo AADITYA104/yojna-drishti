@@ -344,6 +344,7 @@ export function SpatialShell() {
         {/* Primary header */}
         <SpatialHeader
           lang={lang}
+          activeKey={activeKey}
           onSelectLanguage={selectLanguage}
           onOpenSearch={() => setSearchOpen(true)}
         />
