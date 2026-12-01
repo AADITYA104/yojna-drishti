@@ -10,8 +10,9 @@ import {
   Settings,
   Building2,
   Wallet,
-  MapPinned,
 } from "lucide-react";
+import { motion } from "framer-motion";
+import { BrandLogo } from "../shared/BrandLogo";
 import type { AppLanguage } from "@/lib/i18n";
 
 export type SpatialNavKey =
@@ -125,7 +126,7 @@ export function SpatialDock({ activeKey, onSelect, gu = true, lang }: SpatialDoc
       >
         <div className="sidebar-brand-block">
           <span className="sidebar-brand-icon" aria-hidden="true">
-            <MapPinned size={18} strokeWidth={1.8} />
+            <BrandLogo size={36} />
           </span>
           <div className="sidebar-brand-text">
             <strong>{brandTitle}</strong>
@@ -145,7 +146,7 @@ export function SpatialDock({ activeKey, onSelect, gu = true, lang }: SpatialDoc
             const shortTitle = language === "gu" ? item.shortGu : language === "hi" ? item.shortHi : item.shortEn;
 
             return (
-              <button
+              <motion.button
                 key={item.key}
                 type="button"
                 onClick={() => onSelect(item.key)}
@@ -153,15 +154,26 @@ export function SpatialDock({ activeKey, onSelect, gu = true, lang }: SpatialDoc
                 aria-label={fullTitle}
                 aria-current={isActive ? "page" : undefined}
                 className={`spatial-dock-item ${isActive ? "active" : ""}`}
+                whileHover={{ x: 2 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
               >
+                {isActive && (
+                  <motion.span
+                    layoutId="ydSidebarActiveIndicator"
+                    className="yd-sidebar-active-bg"
+                    transition={{ type: "spring", stiffness: 420, damping: 32, mass: 0.7 }}
+                    aria-hidden="true"
+                  />
+                )}
                 <span className="spatial-dock-icon-wrap" aria-hidden="true">
-                  <Icon size={18} strokeWidth={1.75} />
+                  <Icon size={18} strokeWidth={1.8} />
                 </span>
                 <span className="spatial-dock-label" data-full={fullTitle} data-short={shortTitle}>
                   <span className="dock-label-full">{fullTitle}</span>
                   <span className="dock-label-short">{shortTitle}</span>
                 </span>
-              </button>
+              </motion.button>
             );
           })}
         </div>
@@ -177,7 +189,7 @@ export function SpatialDock({ activeKey, onSelect, gu = true, lang }: SpatialDoc
             const fullTitle = language === "gu" ? item.labelGu : language === "hi" ? item.labelHi : item.labelEn;
 
             return (
-              <button
+              <motion.button
                 key={item.key}
                 type="button"
                 onClick={() => onSelect(item.key)}
@@ -185,14 +197,25 @@ export function SpatialDock({ activeKey, onSelect, gu = true, lang }: SpatialDoc
                 aria-label={fullTitle}
                 aria-current={isActive ? "page" : undefined}
                 className={`spatial-dock-item spatial-dock-item--secondary ${isActive ? "active" : ""}`}
+                whileHover={{ x: 2 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
               >
+                {isActive && (
+                  <motion.span
+                    layoutId="ydSidebarActiveIndicator"
+                    className="yd-sidebar-active-bg"
+                    transition={{ type: "spring", stiffness: 420, damping: 32, mass: 0.7 }}
+                    aria-hidden="true"
+                  />
+                )}
                 <span className="spatial-dock-icon-wrap" aria-hidden="true">
-                  <Icon size={18} strokeWidth={1.75} />
+                  <Icon size={18} strokeWidth={1.8} />
                 </span>
                 <span className="spatial-dock-label">
                   <span className="dock-label-full">{fullTitle}</span>
                 </span>
-              </button>
+              </motion.button>
             );
           })}
         </div>

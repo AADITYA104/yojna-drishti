@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, BookOpenCheck, Building2, Home, Map as MapIcon, Percent, Rows3, Wallet } from "lucide-react";
+import { motion } from "framer-motion";
 import { localizeText, type AppLanguage } from "@/lib/i18n";
 import { AnimatedNumber } from "@/components/motion/AnimatedNumber";
 import { KpiCard } from "@/components/ui/KpiCard";
@@ -267,13 +268,28 @@ export function SpatialBentoDashboard({ lang, talukaCount, onNavigate, onFocusMa
           {overview ? (
             <ol className="dx-ladder">
               {ladder.map((step, index) => (
-                <li className="dx-step" key={step.label}>
-                  <span className="dx-step__dot" aria-hidden="true">{index + 1}</span>
+                <motion.li
+                  className="dx-step"
+                  key={step.label}
+                  initial={{ opacity: 0, x: 14 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.36, delay: 0.08 * index, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ x: 3 }}
+                >
+                  <motion.span
+                    className="dx-step__dot"
+                    aria-hidden="true"
+                    initial={{ scale: 0.7, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 20, delay: 0.1 + 0.08 * index }}
+                  >
+                    {index + 1}
+                  </motion.span>
                   <span>
                     <span className="dx-step__value"><AnimatedNumber value={step.value} locale={localeOf(lang)} duration={1000} /></span>
                     <span className="dx-step__label">{step.label}</span>
                   </span>
-                </li>
+                </motion.li>
               ))}
             </ol>
           ) : failed ? null : (
@@ -290,11 +306,17 @@ export function SpatialBentoDashboard({ lang, talukaCount, onNavigate, onFocusMa
         </div>
       ) : (
         <>
-          <section className="dx-kpis" aria-label={text.kpiRows}>
+          <motion.section
+            className="dx-kpis"
+            aria-label={text.kpiRows}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          >
             <KpiCard title={text.kpiRows} value={<AnimatedNumber value={overview.meta.sourceRows} locale={localeOf(lang)} />} sublabel={text.kpiRowsSub} icon={Rows3} badge="DEMO" badgeLabel={text.badge} accent="saffron" />
             <KpiCard title={text.kpiSchemes} value={<AnimatedNumber value={overview.meta.schemeCount} locale={localeOf(lang)} />} sublabel={text.kpiSchemesSub} icon={BookOpenCheck} badge="DEMO" badgeLabel={text.badge} accent="blue" />
             <KpiCard title={text.kpiApproved} value={<AnimatedNumber value={approval.share} decimals={1} suffix="%" locale={localeOf(lang)} />} sublabel={text.kpiApprovedSub.replace("{n}", fmt(approval.schemes, lang))} icon={Percent} badge="DEMO" badgeLabel={text.badge} accent="teal" />
-          </section>
+          </motion.section>
 
           {districts[0] && (
             <div

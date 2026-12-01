@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
-import { MapPinned, Search } from "lucide-react";
+import { Search } from "lucide-react";
+import { motion } from "framer-motion";
+import { BrandLogo } from "../shared/BrandLogo";
 import type { AppLanguage } from "@/lib/i18n";
 import type { SpatialNavKey } from "./SpatialDock";
 
@@ -61,7 +63,7 @@ export function SpatialHeader({ lang, activeKey = "dashboard", onSelectLanguage,
   return (
     <header className="spatial-top-vision-bar spatial-header-bar" aria-label={title}>
       <div className="spatial-brand-group">
-        <span className="spatial-brand-mark" aria-hidden="true"><MapPinned size={20} strokeWidth={1.8} /></span>
+        <span className="spatial-brand-mark" aria-hidden="true"><BrandLogo size={36} /></span>
         <span className="spatial-brand-copy">
           <strong className="spatial-brand-heading spatial-brand-mobile">{title}</strong>
           <strong className="spatial-brand-heading spatial-brand-desktop">{currentWorkspaceTitle}</strong>
@@ -70,17 +72,20 @@ export function SpatialHeader({ lang, activeKey = "dashboard", onSelectLanguage,
       </div>
 
       <div className="spatial-header-actions">
-        <button
+        <motion.button
           type="button"
           className="spatial-search-trigger spatial-header-search"
           disabled={!onOpenSearch}
           onClick={onOpenSearch}
           aria-label={text.searchLabel}
+          whileHover={{ y: -1 }}
+          whileTap={{ scale: 0.985 }}
+          transition={{ duration: 0.15 }}
         >
           <Search size={17} aria-hidden="true" />
           <span className="spatial-search-placeholder">{text.search}</span>
           <kbd aria-hidden="true">Ctrl / ⌘ K</kbd>
-        </button>
+        </motion.button>
 
         <div className="spatial-lang-pill spatial-header-languages" role="group" aria-label={lang === "gu" ? "ભાષા પસંદગી" : lang === "hi" ? "भाषा चयन" : "Language selection"}>
           {(["gu", "en", "hi"] as const).map((language) => {

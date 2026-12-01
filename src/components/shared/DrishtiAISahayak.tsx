@@ -3,12 +3,12 @@
 import React, { useState, useRef, useEffect } from "react";
 import { localizeText } from "@/lib/i18n";
 import type { AppLanguage } from "@/lib/i18n";
+import { motion, AnimatePresence } from "framer-motion";
+import { BrandLogo } from "./BrandLogo";
 import {
-  Headphones,
   X,
   Send,
   ChevronRight,
-  Sparkles,
 } from "lucide-react";
 
 interface DrishtiAISahayakProps {
@@ -177,8 +177,8 @@ export function DrishtiAISahayak({ gu, lang, onNavigate }: DrishtiAISahayakProps
 
   return (
     <>
-      {/* Floating Trigger Button */}
-      <button
+      {/* Floating Trigger Button — Custom Animated Drishti Beacon */}
+      <motion.button
         type="button"
         className={`gov-helpdesk-floating-trigger ${isOpen ? "is-open" : ""}`}
         style={{
@@ -187,9 +187,30 @@ export function DrishtiAISahayak({ gu, lang, onNavigate }: DrishtiAISahayakProps
         }}
         onClick={() => setIsOpen((open) => !open)}
         aria-label={gu ? "યોજના ડિજિટલ સહાયક" : lang === "hi" ? "योजना डिजिटल सहायक" : "Scheme preview assistant"}
+        whileHover={{ scale: 1.07, y: -3 }}
+        whileTap={{ scale: 0.92 }}
+        transition={{ type: "spring", stiffness: 420, damping: 22 }}
       >
-        {isOpen ? <X size={20} /> : <Headphones size={20} />}
-      </button>
+        {isOpen ? (
+          <X size={20} />
+        ) : (
+          <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
+            <motion.span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                inset: -5,
+                borderRadius: 14,
+                border: "1.5px solid rgba(45, 212, 191, 0.55)",
+                pointerEvents: "none",
+              }}
+              animate={{ scale: [1, 1.18, 1], opacity: [0.65, 0, 0.65] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <BrandLogo size={32} />
+          </span>
+        )}
+      </motion.button>
 
       <style
         dangerouslySetInnerHTML={{
@@ -217,6 +238,10 @@ export function DrishtiAISahayak({ gu, lang, onNavigate }: DrishtiAISahayakProps
               button.gov-helpdesk-floating-trigger {
                 bottom: calc(var(--nav-h, 68px) + 32px + env(safe-area-inset-bottom)) !important;
                 right: 14px !important;
+                width: 46px !important;
+                height: 46px !important;
+                min-width: 46px !important;
+                min-height: 46px !important;
                 background: #16385c !important;
                 z-index: 48 !important;
               }
@@ -230,84 +255,99 @@ export function DrishtiAISahayak({ gu, lang, onNavigate }: DrishtiAISahayakProps
       />
 
       {/* Chat Window Panel */}
-      {isOpen && (
-        <div
-          className="gov-helpdesk-floating-panel"
-          style={{ bottom: "calc(var(--nav-h, 68px) + 72px + env(safe-area-inset-bottom))" }}
-          role="dialog" aria-modal="true" aria-label={gu ? "દૃષ્ટિ ડિજિટલ સહાયક" : lang === "hi" ? "दृष्टि डिजिटल सहायक" : "Preview assistant"}>
-          <div className="ghp-head">
-            <div className="ghp-brand">
-              <div className="ghp-avatar">
-                <Sparkles size={16} />
-              </div>
-              <div>
-                <strong>{gu ? "દૃષ્ટિ ડિજિટલ સહાયક" : lang === "hi" ? "दृष्टि डिजिटल सहायक" : "Drishti AI Assistant"}</strong>
-                <small>{gu ? "જાહેર પૂર્વદર્શન · સત્તાવાર માહિતી જોડાયેલી નથી" : lang === "hi" ? "सार्वजनिक पूर्वावलोकन · आधिकारिक जानकारी जुड़ी नहीं है" : "Public preview · official information is not connected"}</small>
-              </div>
-            </div>
-            <button className="ghp-close-btn" onClick={() => setIsOpen(false)} aria-label={gu ? "બંધ કરો" : "Close"}>
-              <X size={16} />
-            </button>
-          </div>
-
-          <div className="ghp-body">
-            {messages.map((m) => (
-              <div key={m.id} className={`ghp-msg ${m.sender === "user" ? "user-msg" : "bot-msg"}`}>
-                <div className="ghp-msg-text">{m.text}</div>
-                <div className="ghp-msg-time">{m.timestamp}</div>
-                {m.suggestedAction && (
-                  <button
-                    type="button"
-                    className="ghp-action-chip"
-                    onClick={() => {
-                      onNavigate(m.suggestedAction!.page, m.suggestedAction!.searchTerm);
-                      setIsOpen(false);
-                    }}
-                  >
-                    <span>{m.suggestedAction.label}</span>
-                    <ChevronRight size={13} />
-                  </button>
-                )}
-              </div>
-            ))}
-            <div ref={messagesEndRef} />
-          </div>
-
-          {/* Quick Prompts */}
-          <div className="ghp-quick-prompts">
-            {quickPrompts.map((prompt, idx) => (
-              <button
-                key={idx}
-                type="button"
-                className="ghp-qp-btn"
-                onClick={() => handleSend(prompt)}
-              >
-                {prompt}
-              </button>
-            ))}
-          </div>
-
-          {/* Input Area */}
-          <form
-            className="ghp-footer"
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSend();
-            }}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            className="gov-helpdesk-floating-panel"
+            style={{ bottom: "calc(var(--nav-h, 68px) + 72px + env(safe-area-inset-bottom))" }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={gu ? "દૃષ્ટિ ડિજિટલ સહાયક" : lang === "hi" ? "दृष्टि डिजिटल सहायक" : "Preview assistant"}
+            initial={{ opacity: 0, y: 18, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
           >
-            <input
-              type="text"
-              placeholder={gu ? "યોજના અથવા પૂર્વદર્શન વિશે પૂછો..." : lang === "hi" ? "योजना या पूर्वावलोकन के बारे में पूछें..." : "Ask about a sample scheme entry..."}
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              aria-label={gu ? "પૂર્વદર્શન સહાયકને પ્રશ્ન પૂછો" : lang === "hi" ? "पूर्वावलोकन सहायक से पूछें" : "Ask the preview assistant"}
-            />
-            <button type="submit" disabled={!inputText.trim()} aria-label={gu ? "મોકલો" : "Send"}>
-              <Send size={15} />
-            </button>
-          </form>
-        </div>
-      )}
+            <div className="ghp-head">
+              <div className="ghp-brand">
+                <div className="ghp-avatar" style={{ background: "transparent", padding: 0 }}>
+                  <BrandLogo size={30} />
+                </div>
+                <div>
+                  <strong>{gu ? "દૃષ્ટિ ડિજિટલ સહાયક" : lang === "hi" ? "दृष्टि डिजिटल सहायक" : "Drishti AI Assistant"}</strong>
+                  <small>{gu ? "જાહેર પૂર્વદર્શન · સત્તાવાર માહિતી જોડાયેલી નથી" : lang === "hi" ? "सार्वजनिक पूर्वावलोकन · आधिकारिक जानकारी जुड़ी नहीं है" : "Public preview · official information is not connected"}</small>
+                </div>
+              </div>
+              <button type="button" className="ghp-close-btn" onClick={() => setIsOpen(false)} aria-label={gu ? "બંધ કરો" : "Close"}>
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="ghp-body">
+              {messages.map((m) => (
+                <motion.div
+                  key={m.id}
+                  className={`ghp-msg ${m.sender === "user" ? "user-msg" : "bot-msg"}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="ghp-msg-text">{m.text}</div>
+                  <div className="ghp-msg-time">{m.timestamp}</div>
+                  {m.suggestedAction && (
+                    <button
+                      type="button"
+                      className="ghp-action-chip"
+                      onClick={() => {
+                        onNavigate(m.suggestedAction!.page, m.suggestedAction!.searchTerm);
+                        setIsOpen(false);
+                      }}
+                    >
+                      <span>{m.suggestedAction.label}</span>
+                      <ChevronRight size={13} />
+                    </button>
+                  )}
+                </motion.div>
+              ))}
+              <div ref={messagesEndRef} />
+            </div>
+
+            {/* Quick Prompts */}
+            <div className="ghp-quick-prompts">
+              {quickPrompts.map((prompt, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  className="ghp-qp-btn"
+                  onClick={() => handleSend(prompt)}
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+
+            {/* Input Area */}
+            <form
+              className="ghp-footer"
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSend();
+              }}
+            >
+              <input
+                type="text"
+                placeholder={gu ? "યોજના અથવા પૂર્વદર્શન વિશે પૂછો..." : lang === "hi" ? "योजना या पूर्वावलोकन के बारे में पूछें..." : "Ask about a sample scheme entry..."}
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                aria-label={gu ? "પૂર્વદર્શન સહાયકને પ્રશ્ન પૂછો" : lang === "hi" ? "पूर्वावलोकन सहायक से पूछें" : "Ask the preview assistant"}
+              />
+              <button type="submit" disabled={!inputText.trim()} aria-label={gu ? "મોકલો" : "Send"}>
+                <Send size={15} />
+              </button>
+            </form>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

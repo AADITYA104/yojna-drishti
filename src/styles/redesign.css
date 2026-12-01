@@ -649,3 +649,131 @@ html, body.portal-theme {
   display: inline-flex !important;
   align-items: center !important;
 }
+
+/* ── 8. HIGH-CRAFT MOTION, BRAND EMBLEM & INTERACTIVE MICRO-ANIMATIONS ── */
+.sidebar-brand-icon,
+.spatial-brand-mark {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+
+/* Framer Motion layoutId sliding active background inside sidebar/rail/mobile dock */
+.yd-sidebar-active-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--yd-surface-active);
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .yd-sidebar-active-bg {
+    box-shadow: inset 3px 0 0 var(--yd-primary);
+  }
+  .spatial-dock-item.active {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .yd-sidebar-active-bg {
+    border: 1px solid #c7d7e8;
+    box-shadow: inset 3px 0 0 var(--yd-primary);
+  }
+  .spatial-dock-item.active {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .yd-sidebar-active-bg {
+    border: 1px solid #cbd8e6;
+  }
+  .spatial-dock-item.active {
+    background: transparent !important;
+  }
+}
+
+.spatial-dock-icon-wrap,
+.spatial-dock-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Interactive Card & CTA Motion Language */
+.dx-kpi,
+.dx-panel,
+.scheme-master-card,
+.analytics-card-gov,
+.data-kpi-card,
+.data-panel,
+.governance-source-card,
+.stat-card-compact {
+  transition: transform 220ms var(--yd-ease), box-shadow 220ms var(--yd-ease), border-color 220ms var(--yd-ease) !important;
+}
+
+@media (hover: hover) {
+  .dx-kpi:hover,
+  .data-kpi-card:hover,
+  .stat-card-compact:hover,
+  .governance-source-card:hover,
+  .scheme-master-card:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 8px 20px -8px rgba(22, 56, 92, 0.14) !important;
+  }
+}
+
+/* Crisp CTA arrow glide & sheen */
+.dx-btn,
+.btn-wizard-next,
+.btn-open-checklist-modal,
+.spatial-glowing-frosted-btn,
+.spatial-link-btn,
+.dx-link {
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms var(--yd-ease), background-color 180ms var(--yd-ease), border-color 180ms var(--yd-ease), box-shadow 180ms var(--yd-ease) !important;
+}
+
+.dx-btn svg,
+.btn-wizard-next svg,
+.dx-link svg,
+.spatial-link-btn svg {
+  transition: transform 200ms var(--yd-ease);
+}
+
+@media (hover: hover) {
+  .dx-btn:hover,
+  .btn-wizard-next:hover,
+  .spatial-glowing-frosted-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -6px rgba(22, 56, 92, 0.28) !important;
+  }
+  .dx-btn:hover svg:last-child,
+  .btn-wizard-next:hover svg:last-child,
+  .dx-link:hover svg:last-child,
+  .spatial-link-btn:hover svg:last-child {
+    transform: translateX(3px);
+  }
+}
+
+/* Custom Animated Assistant Beacon FAB */
+button.gov-helpdesk-floating-trigger {
+  background: #16385c !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 22px -6px rgba(15, 35, 60, 0.35) !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
